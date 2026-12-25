@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.oni3.port"
+    android:versionCode="1" android:versionName="0.1-dev">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37" />
+  <uses-feature android:glEsVersion="0x00030002" android:required="true" />
+  <!-- Android 8-10 read the game's files and keep the saves in /sdcard/Oni3 with these (asked for by
+       the launcher); Android 11+ with All files access, which the launcher base declares. -->
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+  <!-- launcher:manifest -->
+  <application android:label="Onimusha 3" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+      android:appCategory="game" android:debuggable="true" android:allowBackup="false"
+      android:extractNativeLibs="true" android:requestLegacyExternalStorage="true" android:hasCode="true"
+      android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+    <meta-data android:name="android.game_mode_config" android:resource="@xml/game_mode_config" />
+    <!-- launcher:application -->
+    <!-- Class names are fully qualified: the classes live in org.homm5.port (the engine's JNI names), the
+         application id is org.oni3.port so it installs beside the Heroes V port. -->
+    <activity android:name="org.homm5.port.Oni3GameActivity" android:exported="true" android:label="Onimusha 3"
+        android:theme="@style/GameLaunch"
+        android:screenOrientation="sensorLandscape" android:windowSoftInputMode="adjustNothing"
+        android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation|screenLayout|uiMode"
+        android:launchMode="singleTop" />
+  </application>
+</manifest>

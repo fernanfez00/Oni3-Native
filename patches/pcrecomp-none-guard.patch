@@ -1,0 +1,13 @@
+diff --git a/tools/disasm/disasm32.py b/tools/disasm/disasm32.py
+index 3cce9d2..3ded4f1 100644
+--- a/tools/disasm/disasm32.py
++++ b/tools/disasm/disasm32.py
+@@ -1370,6 +1370,8 @@ def close_dispatch_targets(read_va, functions, code_start, code_end,
+                 code = read_va(addr, size)
+             except Exception:
+                 continue
++            if not code:
++                continue
+             end = addr + size
+             for ins in md.disasm(code, addr):
+                 if ins.mnemonic.split()[-1] not in BRANCH:

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "game",
+    "file": "Oni3.exe",
+    "source": "Oni3.exe",
+    "base": "0x400000",
+    "exe": true,
+    "sha256": "25adcbd9995269b2a6815795e70f94a9bba2797f33fe600f1e5ce5b4c1e8f088",
+    "entry": "0x006E4AE3"
+  },
+  {
+    "name": "d3dx9_27",
+    "file": "d3dx9_27.dll",
+    "source": "d3dx9_27.dll",
+    "base": "0x50000000",
+    "exe": false,
+    "sha256": "a70d571cd675c97c9eeb4a234dba1d667ffb54ec3bb14defb36b3e2f605ae257",
+    "optional": true
+  }
+]

@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "app": {
+    "label": "Heroes V",
+    "title": "Heroes of Might and Magic V",
+    "subtitle": "Heroes V / Hammers of Fate / Tribes of the East",
+    "logTag": "HeroesV",
+    "storage": "HeroesV",
+    "github": "phys-winner/pc_decomp_homm5",
+    "languages": ["en", "ru"],
+    "hooks": "org.homm5.port.LauncherHooks",
+    "gogInstaller": "libinnoextract.so",
+    "allFilesAccess": true,
+    "localNetwork": true,
+    "autoLaunch": false,
+    "hyperosNotice": true,
+    "processes": {"launcher": ":launcher"}
+  },
+  "theme": {
+    "background": ["#142230", "#0A1018", "#020305"],
+    "card": "#EB16141A",
+    "cardStroke": "#6EEBCB7F",
+    "cell": "#2E2C34",
+    "accent": "#EBCB7F",
+    "accentDark": "#A07828",
+    "primaryFill": "#402C0E",
+    "playGlow": "#EBCB7F",
+    "playParticles": "#FFF0BC",
+    "text": "#FFFFFF",
+    "muted": "#A5A5B2",
+    "error": "#FF7D6E",
+    "titleFont": "serif-bold"
+  },
+  "distributions": [
+    {
+      "id": "toe",
+      "textureFormats": ["DXT1", "DXT3", "DXT4", "DXT5"],
+      "theme": {
+        "primaryFill": "#3C2118",
+        "accentDark": "#B8733E",
+        "playGlow": "#F2AD58",
+        "playParticles": "#FFE0A4",
+        "playParticleStyle": "embers"
+      },
+      "title": {"en": "Tribes of the East", "ru": "Повелители Орды"},
+      "version": "3.1",
+      "activity": "org.homm5.port.GameActivity",
+      "renderers": ["gles", "vulkan", "vulkan-turnip", "vulkan-panvk"],
+      "intro": {"default": true},
+      "parts": [
+        {
+          "id": "game",
+          "title": {"en": "Game files", "ru": "Файлы игры"},
+          "folder": "{storage}/game",
+          "marker": "bin/H5_Game.exe",
+          "required": ["bin/H5_Game.exe", "data/data.pak", "data/a2p1-data.pak"],
+          "userFolders": {"UserMODs": {"en": "Mods (UserMODs)", "ru": "Моды (UserMODs)"},
+                          "Maps": null, "UserCampaigns": null, "DuelPresets": null},
+          "needed": ["bin/", "bina1/", "data/", "dataa1/", "datals/", "music/", "video/", "profiles/", "maps/",
+                     "usercampaigns/", "usermods/", "hwcursors/", "duelpresets/", "splasha2.bmp"]
+        }
+      ]
+    },
+    {
+      "id": "hof",
+      "textureFormats": ["DXT1", "DXT3", "DXT4"],
+      "theme": {
+        "primaryFill": "#163044",
+        "accentDark": "#6AADD0",
+        "playGlow": "#A7E2F4",
+        "playParticles": "#F1FCFF",
+        "playParticleStyle": "snow"
+      },
+      "title": {"en": "Hammers of Fate", "ru": "Владыки Севера"},
+      "version": "2.1",
+      "activity": "org.homm5.port.HofGameActivity",
+      "renderers": ["gles", "vulkan", "vulkan-turnip", "vulkan-panvk"],
+      "intro": {"default": true},
+      "parts": [
+        {
+          "id": "game",
+          "title": {"en": "Game files", "ru": "Файлы игры"},
+          "folder": "{storage}/game-hof",
+          "folderGroup": "gold",
+          "folderTitle": {"en": "Heroes V + Hammers of Fate (GOG)", "ru": "Герои V + Владыки Севера (GOG)"},
+          "marker": "bina1/H5_Game.exe",
+          "required": ["bina1/H5_Game.exe", "bin/H5_Game.exe", "data/data.pak", "dataa1/a1-data.pak", "dataa1/a1p1-data.pak"],
+          "userFolders": {"UserMODs": {"en": "Mods (UserMODs)", "ru": "Моды (UserMODs)"}, "Maps": null},
+          "needed": ["bin/", "bina1/", "data/", "dataa1/", "datals/", "music/", "video/", "profiles/", "maps/",
+                     "usercampaigns/", "usermods/", "hwcursors/", "duelpresets/", "splash.bmp", "splasha1.bmp"]
+        }
+      ]
+    },
+    {
+      "id": "vanilla",
+      "textureFormats": ["DXT1", "DXT3", "DXT4"],
+      "theme": {
+        "primaryFill": "#18382F",
+        "accentDark": "#AF954E",
+        "playGlow": "#E6C677",
+        "playParticles": "#E2F7CC",
+        "playParticleStyle": "magic"
+      },
+      "title": "Heroes of Might and Magic V",
+      "version": "1.6",
+      "activity": "org.homm5.port.VanillaGameActivity",
+      "renderers": ["gles", "vulkan", "vulkan-turnip", "vulkan-panvk"],
+      "intro": {"default": true},
+      "parts": [
+        {
+          "id": "game",
+          "title": {"en": "Game files", "ru": "Файлы игры"},
+          "folder": "{storage}/game-hof",
+          "folderGroup": "gold",
+          "folderTitle": {"en": "Heroes V + Hammers of Fate (GOG)", "ru": "Герои V + Владыки Севера (GOG)"},
+          "marker": "bin/H5_Game.exe",
+          "required": ["bin/H5_Game.exe", "data/data.pak", "data/p3c-data.pak", "DataLS/p6-data.pak"],
+          "userFolders": {"UserMODs": {"en": "Mods (UserMODs)", "ru": "Моды (UserMODs)"},
+                          "Maps": null, "UserCampaigns": null, "DuelPresets": null},
+          "needed": ["bin/", "bina1/", "data/", "dataa1/", "datals/", "music/", "video/", "profiles/", "maps/",
+                     "usercampaigns/", "usermods/", "hwcursors/", "duelpresets/", "splash.bmp", "splasha1.bmp"]
+        }
+      ]
+    }
+  ],
+  "renderers": {
+    "default": "gles",
+    "modes": [
+      {"id": "gles", "kind": "gles", "gles": "3.2", "title": "OpenGL ES",
+       "textureCache": "read",
+       "description": {"en": "OpenGL ES 3.2, works everywhere: the port's native renderer draws Direct3D 9 directly on OpenGL ES with the shaders translated when the port was built. DXT textures go to the driver as they are when it has S3TC; otherwise the converted textures are read, or DXT is decoded on the CPU.",
+                       "ru": "OpenGL ES 3.2, работает везде: нативный рендерер порта рисует Direct3D 9 напрямую на OpenGL ES, шейдеры переведены при сборке порта. DXT-текстуры передаются драйверу как есть, если он умеет S3TC; иначе читаются сконвертированные текстуры либо DXT декодируется на процессоре."}},
+      {"id": "vulkan", "kind": "vulkan", "title": "Vulkan", "vulkan": "1.1", "probe": "version", "textureCache": "read",
+       "vulkanRequires": ["androidSurface", "swapchain", "graphicsQueue"],
+       "description": {"en": "The port's native Vulkan renderer on the system driver: Direct3D 9 drawn directly on Vulkan 1.1 or newer with the shaders translated when the port was built. DXT textures go to the driver as they are when it has BC1-3; otherwise the converted textures are read, or DXT is decoded on the CPU. If Vulkan cannot start, the game stops and the launcher offers another renderer.",
+                       "ru": "Нативный Vulkan-рендерер порта на системном драйвере: Direct3D 9 рисуется напрямую на Vulkan 1.1 и новее, шейдеры переведены при сборке порта. DXT-текстуры передаются драйверу как есть, если он умеет BC1–3; иначе читаются сконвертированные текстуры либо DXT декодируется на процессоре. Если Vulkan не запустится, игра остановится, и лаунчер предложит другой рендерер."}},
+      {"id": "vulkan-turnip", "kind": "turnip", "title": "Vulkan (Turnip)", "vulkan": "1.0", "probe": "version", "textureCache": "read",
+       "vulkanRequires": ["androidSurface", "swapchain", "graphicsQueue"],
+       "minSdk": 30, "adreno": [600, 799], "driver": "libh5turnip.so",
+       "libraries": ["libadrenotools.so", "libh5turnip.so", "libhook_impl.so", "libmain_hook.so", "libfile_redirect_hook.so", "libgsl_alloc_hook.so"],
+       "description": {"en": "The same native Vulkan renderer on the Mesa Turnip driver for Adreno 6xx/7xx, carried by the port; a driver you import takes its place. Turnip samples DXT (BC1-3) directly, so no texture conversion is needed. The system driver's Vulkan version does not matter here.",
+                       "ru": "Тот же нативный Vulkan-рендерер на драйвере Mesa Turnip для Adreno 6xx/7xx, встроенном в порт; импортированный вами драйвер используется вместо него. Turnip читает DXT (BC1–3) напрямую, конвертация текстур не нужна. Версия Vulkan системного драйвера здесь не важна."}},
+      {"id": "vulkan-panvk", "kind": "panvk", "title": "Vulkan (PanVK)", "vulkan": "1.0", "probe": "version", "textureCache": "read",
+       "vulkanRequires": ["androidSurface", "swapchain", "graphicsQueue"],
+       "minSdk": 30, "driver": "libvulkan_panfrost.so",
+       "libraries": ["libadrenotools.so", "libvulkan_panfrost.so"],
+       "description": {"en": "The same native Vulkan renderer on the Mesa PanVK driver for Mali, carried by the port; a driver you import takes its place. Formats the driver lacks are read from the converted textures or decoded on the CPU. The system driver's Vulkan version does not matter here.",
+                       "ru": "Тот же нативный Vulkan-рендерер на драйвере Mesa PanVK для Mali, встроенном в порт; импортированный вами драйвер используется вместо него. Форматы, которых нет в драйвере, читаются из сконвертированных текстур либо декодируются на процессоре. Версия Vulkan системного драйвера здесь не важна."}}
+    ]
+  },
+  "options": [
+    {
+      "key": "mesa_gralloc_linear",
+      "type": "bool",
+      "default": "1",
+      "rendererSetting": true,
+      "title": {
+        "en": "PanVK: linear window buffers",
+        "ru": "PanVK: линейные буферы окна"
+      },
+      "hint": {
+        "en": "Fixes a blank or light-grey screen on Mali devices whose gralloc cannot display PanVK's compressed window buffers. Applies only to Vulkan (PanVK), at the next game start.",
+        "ru": "Исправляет пустой или светло-серый экран на устройствах Mali, где gralloc не может отобразить сжатые буферы окна PanVK. Применяется только к Vulkan (PanVK), при следующем запуске игры."
+      }
+    },
+    {
+      "key": "core_fight",
+      "type": "choice",
+      "default": "off",
+      "defaultWhen": [
+        { "os": "hyperos", "value": "auto" }
+      ],
+      "choices": [
+        {
+          "value": "off",
+          "title": {
+            "en": "Off (prime core only)",
+            "ru": "Выкл. (только prime-ядро)",
+            "de": "Aus (nur Prime-Kern)",
+            "pl": "Wył. (tylko rdzeń prime)"
+          }
+        },
+        {
+          "value": "auto",
+          "title": {
+            "en": "Auto: fast cores when Android moves the game",
+            "ru": "Авто: быстрые ядра, если Android сдвигает игру",
+            "de": "Auto: schnelle Kerne, wenn Android das Spiel verschiebt",
+            "pl": "Auto: szybkie rdzenie, gdy Android przenosi grę"
+          }
+        },
+        {
+          "value": "pool",
+          "title": {
+            "en": "Always use the fast-core pool",
+            "ru": "Всегда пул быстрых ядер",
+            "de": "Immer die schnellen Kerne verwenden",
+            "pl": "Zawsze pula szybkich rdzeni"
+          }
+        }
+      ],
+      "title": {
+        "en": "CPU: fast-core pool fallback",
+        "ru": "CPU: запасной пул быстрых ядер",
+        "de": "CPU: Ausweichen auf schnelle Kerne",
+        "pl": "CPU: zapasowa pula szybkich rdzeni"
+      },
+      "hint": {
+        "en": "The game keeps its main work on the fastest core. Some firmware (HyperOS) keeps moving it away from that core. Auto switches to all fast cores after it sees this; on by default on HyperOS. Restart the game after changing this setting.",
+        "ru": "Игра держит основную работу на самом быстром ядре. Некоторые прошивки (HyperOS) постоянно уводят её с этого ядра. «Авто» переходит на все быстрые ядра, когда это замечено; на HyperOS включено по умолчанию. После изменения перезапустите игру.",
+        "de": "Das Spiel hält seine Hauptarbeit auf dem schnellsten Kern. Manche Firmware (HyperOS) verschiebt es ständig von diesem Kern. Auto wechselt auf alle schnellen Kerne, sobald das erkannt wird; unter HyperOS standardmäßig an. Starten Sie das Spiel nach einer Änderung neu.",
+        "pl": "Gra trzyma główną pracę na najszybszym rdzeniu. Niektóre systemy (HyperOS) ciągle ją z niego przenoszą. Auto przełącza na wszystkie szybkie rdzenie, gdy to wykryje; w HyperOS domyślnie włączone. Po zmianie uruchom grę ponownie."
+      }
+    },
+    {
+      "key": "adpf",
+      "type": "bool",
+      "default": "1",
+      "title": {
+        "en": "Performance hints (ADPF)",
+        "ru": "Подсказки производительности (ADPF)",
+        "de": "Leistungshinweise (ADPF)",
+        "pl": "Wskazówki wydajności (ADPF)"
+      },
+      "hint": {
+        "en": "Reports frame work to Android performance hints on supported devices. Turn off if the device overheats or frame times become unstable. Applies at the next game start.",
+        "ru": "Передаёт Android время работы кадра через ADPF на поддерживаемых устройствах. Выключите при перегреве или нестабильном времени кадров. Применяется при следующем запуске игры.",
+        "de": "Meldet die Bildarbeitszeit an Android auf unterstützten Geräten. Bei Überhitzung oder unruhigen Bildzeiten ausschalten. Gilt ab dem nächsten Spielstart.",
+        "pl": "Przekazuje Androidowi czas pracy klatki na obsługiwanych urządzeniach. Wyłącz przy przegrzewaniu lub niestabilnym czasie klatek. Działa od następnego uruchomienia gry."
+      }
+    },
+    {
+      "key": "gles_submit_thread",
+      "type": "choice",
+      "default": "auto",
+      "title": {
+        "en": "OpenGL ES render thread",
+        "ru": "Поток отрисовки OpenGL ES",
+        "de": "OpenGL-ES-Renderthread",
+        "pl": "Wątek renderowania OpenGL ES",
+        "fr": "Fil de rendu OpenGL ES",
+        "it": "Thread di rendering OpenGL ES",
+        "es": "Hilo de renderizado OpenGL ES",
+        "cs": "Vlákno vykreslování OpenGL ES"
+      },
+      "hint": {
+        "en": "Auto: on for Adreno GPUs, off for Mali and others. Applies at the next game start.",
+        "ru": "Авто: включено для GPU Adreno, выключено для Mali и остальных. Применяется при следующем запуске игры.",
+        "de": "Automatisch: für Adreno-GPUs ein, für Mali und andere aus. Gilt ab dem nächsten Spielstart.",
+        "pl": "Auto: włączony dla GPU Adreno, wyłączony dla Mali i innych. Działa od następnego uruchomienia gry.",
+        "fr": "Auto : activé pour les GPU Adreno, désactivé pour Mali et les autres. S’applique au prochain démarrage du jeu.",
+        "it": "Auto: attivo per le GPU Adreno, disattivo per Mali e le altre. Si applica al prossimo avvio del gioco.",
+        "es": "Auto: activado para las GPU Adreno, desactivado para Mali y otras. Se aplica en el siguiente inicio del juego.",
+        "cs": "Automaticky: zapnuto pro GPU Adreno, vypnuto pro Mali a ostatní. Platí od příštího spuštění hry."
+      },
+      "choices": [
+        {
+          "value": "auto",
+          "title": {
+            "en": "Auto (Adreno only)",
+            "ru": "Авто (только Adreno)",
+            "de": "Automatisch (nur Adreno)",
+            "pl": "Auto (tylko Adreno)",
+            "fr": "Auto (Adreno uniquement)",
+            "it": "Auto (solo Adreno)",
+            "es": "Auto (solo Adreno)",
+            "cs": "Automaticky (pouze Adreno)"
+          }
+        },
+        {
+          "value": "1",
+          "title": {
+            "en": "On",
+            "ru": "Вкл.",
+            "de": "Ein",
+            "pl": "Wł.",
+            "fr": "Activé",
+            "it": "Attivo",
+            "es": "Activado",
+            "cs": "Zapnuto"
+          }
+        },
+        {
+          "value": "0",
+          "title": {
+            "en": "Off",
+            "ru": "Выкл.",
+            "de": "Aus",
+            "pl": "Wył.",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "es": "Desactivado",
+            "cs": "Vypnuto"
+          }
+        }
+      ]
+    },
+    {"key": "main_menu_3d", "type": "bool", "default": "1",
+     "title": {"en": "3D main menu", "ru": "Трёхмерное главное меню"},
+     "hint": {"en": "Show the animated 3D background in the main menu. Takes effect the next time the game opens.",
+              "ru": "Показывать анимированный трёхмерный фон главного меню. Применяется при следующем запуске игры."}},
+    {"key": "fast_main_menu", "type": "bool", "default": "0",
+     "title": {"en": "Fast main menu", "ru": "Быстрый запуск главного меню"},
+     "hint": {"en": "Open the menu with a solid background while the 3D scene loads. Takes effect the next time the game opens.",
+              "ru": "Открывать меню со сплошным фоном, пока загружается 3D-сцена. Применяется при следующем запуске игры."}},
+    {"key": "large_address_aware", "type": "bool", "default": "0", "defaultMinRamGiB": 5, "arm64Only": true,
+     "title": {"en": "4 GB address space", "ru": "Адресное пространство 4 ГБ"},
+     "hint": {"en": "Allows the 32-bit game to use addresses above 2 GB. Enabled by default with at least 5 GB RAM. Does not reserve 4 GB of physical RAM or fix memory leaks. Restart the game after changing this option.",
+              "ru": "Разрешает 32-битной игре использовать адреса выше 2 ГБ. По умолчанию включено при наличии хотя бы 5 ГБ ОЗУ. Не занимает сразу 4 ГБ ОЗУ и не устраняет утечки памяти. После изменения перезапустите игру."}},
+    {"key": "new_creature_framework", "type": "bool", "default": "0", "only": ["toe"],
+     "title": "Tribes of the East: New Creature Framework",
+     "hint": {"en": "MMH5.5 patches: creature limit 999 for mods with new creatures. Only with such a mod installed: without its creature files the game does not start.",
+              "ru": "Патчи MMH5.5: лимит существ 999 для модов с новыми существами. Только с установленным модом: без его файлов существ игра не запустится."}},
+    {"key": "lan_peers", "type": "text", "default": "",
+     "title": {"en": "LAN over Tailscale/VPN: players", "ru": "LAN через Tailscale/VPN: игроки"},
+     "hint": {"en": "For a network game across Tailscale: the other players' Tailscale (100.x.y.z) addresses or MagicDNS names, separated by spaces, commas or lines. The game sends its LAN search to them. Also turn on Settings → Additional → «LAN over Tailscale/VPN» in the game on every device.",
+              "ru": "Для сетевой игры через Tailscale: адреса Tailscale (100.x.y.z) или имена MagicDNS других игроков через пробел, запятую или с новой строки. Поиск сетевых игр отправляется и на них. Также включите в игре Настройки → Дополнительные → «LAN через Tailscale/VPN» на каждом устройстве."}}
+  ],
+  "cleanup": {
+    "categories": [
+      {"id": "editor", "part": "game", "title": {"en": "Map editor and its documentation", "ru": "Редактор карт и его документация"},
+       "globs": ["editor/", "editor documentation/", "bin/H5_MapEditor.exe", "bina1/H5_MapEditor.exe"]},
+      {"id": "installers", "part": "game", "title": {"en": "Installers, uninstallers and Windows libraries", "ru": "Установщики, деинсталляторы и библиотеки Windows"},
+       "globs": ["unins*", "setup*", "directx/", "_commonredist/", "__redist/", "redist/", "vcredist*", "*.msi", "__support/", "support/"]},
+      {"id": "docs", "part": "game", "title": {"en": "Manuals and readme files", "ru": "Руководства и файлы readme"},
+       "globs": ["*.pdf", "*.rtf", "*.txt", "*.doc", "*.htm", "*.html", "manual/", "manuals/", "docs/", "documentation/"]},
+      {"id": "store", "part": "game", "title": {"en": "Shop and Windows launcher files at the top of the game folder", "ru": "Файлы магазинов и запуска Windows в корне папки игры"},
+       "globs": ["goggame-*", "webcache.zip", "*.exe", "*.dll", "*.ico", "*.url", "*.lnk", "*.info", "*.hashdb", "*.dat", "*.msg", "*.vdf"]}
+    ]
+  },
+  "textures": {
+    "backend": "org.homm5.port.TexconvBackend",
+    "etc2Formats": ["ETC2_RGB", "ETC2_RGBA"],
+    "astcFormats": ["ASTC_4x4", "ASTC_5x5", "ASTC_6x6"],
+    "hint": {"en": "ETC2 works on every device of this port and takes the least space for opaque textures. ASTC keeps more detail at the same size and offers 5×5 and 6×6 blocks that are smaller still, but needs a GPU with ASTC. Either removes the DXT decoding on the processor on GPUs without DXT; the converted copy is a cache you can delete, the originals stay.",
+             "ru": "ETC2 работает на любом устройстве порта и занимает меньше всего места для непрозрачных текстур. ASTC лучше сохраняет детали при том же размере и предлагает ещё более компактные блоки 5×5 и 6×6, но требует GPU с поддержкой ASTC. Оба формата убирают декодирование DXT на процессоре там, где GPU не умеет DXT; сконвертированная копия — кэш, который можно удалить, оригиналы остаются."}
+  },
+  "hints": {
+    "gameFiles": {"en": "GOG editions only. There are two game folders: Heroes V 1.6 + Hammers of Fate 2.1 together, and Tribes of the East 3.1 separately. Choose an installed GOG folder, its ZIP, or an offline setup EXE with all adjacent BIN files.",
+                  "ru": "Поддерживаются издания GOG. У игры только две папки: общая для Героев V 1.6 + Владык Севера 2.1 и отдельная для Повелителей Орды 3.1. Выберите установленную папку GOG, её ZIP или EXE офлайн-установщика со всеми соседними BIN."},
+    "options": {"en": "Render scale, interface scale and camera sensitivity are in the game: Settings → Additional.",
+                "ru": "Масштаб рендера, интерфейса и чувствительность камеры — в самой игре: Настройки → Дополнительные."}
+  }
+}

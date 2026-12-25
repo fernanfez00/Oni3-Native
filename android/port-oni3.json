@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "app": {
+    "label": "Onimusha 3",
+    "title": "Onimusha 3: Demon Siege",
+    "subtitle": "Onimusha 3 (PC)",
+    "logTag": "Oni3",
+    "storage": "Oni3",
+    "github": "fernanfez00/Oni3-Native",
+    "updates": false,
+    "languages": [
+      "en",
+      "es"
+    ],
+    "hooks": "org.homm5.port.LauncherHooks",
+    "allFilesAccess": true,
+    "localNetwork": true,
+    "autoLaunch": false,
+    "hyperosNotice": true,
+    "processes": {
+      "launcher": ":launcher"
+    },
+    "javaPackage": "org.homm5.port.launcher"
+  },
+  "theme": {
+    "background": [
+      "#1A0A0A",
+      "#0E0505",
+      "#030101"
+    ],
+    "card": "#EB16141A",
+    "cardStroke": "#6EEBCB7F",
+    "cell": "#2E2C34",
+    "accent": "#D8B35A",
+    "accentDark": "#7A1F1F",
+    "primaryFill": "#3A0E0E",
+    "playGlow": "#E04B3A",
+    "playParticles": "#FFC9A8",
+    "text": "#FFFFFF",
+    "muted": "#A5A5B2",
+    "error": "#FF7D6E",
+    "titleFont": "serif-bold"
+  },
+  "distributions": [
+    {
+      "id": "oni3",
+      "textureFormats": [
+        "DXT1",
+        "DXT3",
+        "DXT5"
+      ],
+      "theme": {
+        "primaryFill": "#3A0E0E",
+        "accentDark": "#7A1F1F",
+        "playGlow": "#E04B3A",
+        "playParticles": "#FFC9A8",
+        "playParticleStyle": "embers"
+      },
+      "title": {
+        "en": "Onimusha 3: Demon Siege"
+      },
+      "version": "pc",
+      "activity": "org.homm5.port.Oni3GameActivity",
+      "renderers": [
+        "gles",
+        "vulkan"
+      ],
+      "intro": {
+        "default": false
+      },
+      "parts": [
+        {
+          "id": "game",
+          "title": {
+            "en": "Game files"
+          },
+          "folder": "{storage}/game",
+          "marker": "Oni3.exe",
+          "required": [
+            "Oni3.exe",
+            "d3dx9_27.dll"
+          ],
+          "needed": [
+            "Oni3.exe",
+            "d3dx9_27.dll"
+          ]
+        }
+      ]
+    }
+  ],
+  "renderers": {
+    "default": "gles",
+    "modes": [
+      {
+        "id": "gles",
+        "kind": "gles",
+        "gles": "3.2",
+        "title": "OpenGL ES",
+        "textureCache": "read",
+        "description": {
+          "en": "OpenGL ES 3.2, works everywhere: the port's native renderer draws Direct3D 9 directly on OpenGL ES with the shaders translated when the port was built. DXT textures go to the driver as they are when it has S3TC; otherwise the converted textures are read, or DXT is decoded on the CPU.",
+          "ru": "OpenGL ES 3.2, работает везде: нативный рендерер порта рисует Direct3D 9 напрямую на OpenGL ES, шейдеры переведены при сборке порта. DXT-текстуры передаются драйверу как есть, если он умеет S3TC; иначе читаются сконвертированные текстуры либо DXT декодируется на процессоре."
+        }
+      },
+      {
+        "id": "vulkan",
+        "kind": "vulkan",
+        "title": "Vulkan",
+        "vulkan": "1.1",
+        "probe": "version",
+        "textureCache": "read",
+        "vulkanRequires": [
+          "androidSurface",
+          "swapchain",
+          "graphicsQueue"
+        ],
+        "description": {
+          "en": "The port's native Vulkan renderer on the system driver: Direct3D 9 drawn directly on Vulkan 1.1 or newer with the shaders translated when the port was built. DXT textures go to the driver as they are when it has BC1-3; otherwise the converted textures are read, or DXT is decoded on the CPU. If Vulkan cannot start, the game stops and the launcher offers another renderer.",
+          "ru": "Нативный Vulkan-рендерер порта на системном драйвере: Direct3D 9 рисуется напрямую на Vulkan 1.1 и новее, шейдеры переведены при сборке порта. DXT-текстуры передаются драйверу как есть, если он умеет BC1–3; иначе читаются сконвертированные текстуры либо DXT декодируется на процессоре. Если Vulkan не запустится, игра остановится, и лаунчер предложит другой рендерер."
+        }
+      }
+    ]
+  },
+  "options": [
+    {
+      "key": "vulkan_driver",
+      "type": "bool",
+      "default": "0",
+      "title": {
+        "en": "Use my own Vulkan driver",
+        "es": "Usar mi driver de Vulkan"
+      },
+      "hint": {
+        "en": "Only with the Vulkan renderer. Put a .so or adrenotools ZIP in HeroesV/drivers. Turn off if the game does not start.",
+        "es": "Solo con el renderizador Vulkan. Pon un .so o ZIP de adrenotools en HeroesV/drivers. Desactívalo si el juego no arranca."
+      }
+    },
+    {
+      "key": "vulkan_driver_file",
+      "type": "text",
+      "default": "",
+      "title": {
+        "en": "Driver file name",
+        "es": "Nombre del archivo del driver"
+      },
+      "hint": {
+        "en": "Empty: the newest file in HeroesV/drivers",
+        "es": "Vacío: el archivo más reciente de HeroesV/drivers"
+      }
+    },
+    {
+      "key": "game_language",
+      "type": "choice",
+      "default": "Spanish",
+      "title": {
+        "en": "Game language",
+        "es": "Idioma del juego"
+      },
+      "choices": [
+        {
+          "value": "Spanish",
+          "title": {
+            "en": "Español",
+            "es": "Español"
+          }
+        },
+        {
+          "value": "English",
+          "title": {
+            "en": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "French",
+          "title": {
+            "en": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "German",
+          "title": {
+            "en": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "Italian",
+          "title": {
+            "en": "Italiano",
+            "es": "Italiano"
+          }
+        },
+        {
+          "value": "Japanese",
+          "title": {
+            "en": "日本語",
+            "es": "日本語"
+          }
+        },
+        {
+          "value": "Korean",
+          "title": {
+            "en": "한국어",
+            "es": "한국어"
+          }
+        },
+        {
+          "value": "Simplified Chinese",
+          "title": {
+            "en": "简体中文",
+            "es": "简体中文"
+          }
+        },
+        {
+          "value": "Traditional Chinese",
+          "title": {
+            "en": "繁體中文",
+            "es": "繁體中文"
+          }
+        }
+      ]
+    },
+    {
+      "key": "resolution",
+      "type": "choice",
+      "default": "game",
+      "title": {
+        "en": "Resolution",
+        "es": "Resolución"
+      },
+      "choices": [
+        {
+          "value": "game",
+          "title": {
+            "en": "Game default",
+            "es": "La del juego"
+          }
+        },
+        {
+          "value": "640x480",
+          "title": {
+            "en": "640x480",
+            "es": "640x480"
+          }
+        },
+        {
+          "value": "800x450",
+          "title": {
+            "en": "800x450",
+            "es": "800x450"
+          }
+        },
+        {
+          "value": "800x600",
+          "title": {
+            "en": "800x600",
+            "es": "800x600"
+          }
+        },
+        {
+          "value": "1280x720",
+          "title": {
+            "en": "1280x720",
+            "es": "1280x720"
+          }
+        },
+        {
+          "value": "1600x900",
+          "title": {
+            "en": "1600x900",
+            "es": "1600x900"
+          }
+        },
+        {
+          "value": "1920x1080",
+          "title": {
+            "en": "1920x1080",
+            "es": "1920x1080"
+          }
+        },
+        {
+          "value": "custom",
+          "title": {
+            "en": "Custom",
+            "es": "Personalizada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "resolution_custom",
+      "type": "text",
+      "default": "",
+      "title": {
+        "en": "Custom resolution",
+        "es": "Resolución personalizada"
+      },
+      "hint": {
+        "en": "WidthxHeight, for example 960x540. Used with Custom.",
+        "es": "AnchoxAlto, por ejemplo 960x540. Se usa con Personalizada."
+      }
+    },
+    {
+      "key": "fps_cap",
+      "type": "choice",
+      "default": "60",
+      "title": {
+        "en": "FPS limit",
+        "es": "Límite de FPS"
+      },
+      "choices": [
+        {
+          "value": "30",
+          "title": {
+            "en": "30 FPS",
+            "es": "30 FPS"
+          }
+        },
+        {
+          "value": "60",
+          "title": {
+            "en": "60 FPS",
+            "es": "60 FPS"
+          }
+        }
+      ]
+    },
+    {
+      "key": "show_fps",
+      "type": "bool",
+      "default": "0",
+      "title": {
+        "en": "Show FPS counter",
+        "es": "Mostrar contador de FPS"
+      }
+    },
+    {
+      "key": "touch_theme",
+      "type": "choice",
+      "default": "samurai",
+      "title": {
+        "en": "Touch controls theme",
+        "es": "Tema de los controles táctiles"
+      },
+      "choices": [
+        {
+          "value": "samurai",
+          "title": {
+            "en": "Samurai",
+            "es": "Samurái"
+          }
+        },
+        {
+          "value": "classic",
+          "title": {
+            "en": "Classic",
+            "es": "Clásico"
+          }
+        }
+      ]
+    },
+    {
+      "key": "adpf",
+      "type": "bool",
+      "default": "1",
+      "title": {
+        "en": "Performance hints (ADPF)",
+        "ru": "Подсказки производительности (ADPF)",
+        "de": "Leistungshinweise (ADPF)",
+        "pl": "Wskazówki wydajności (ADPF)"
+      },
+      "hint": {
+        "en": "Reports frame work to Android performance hints on supported devices. Turn off if the device overheats or frame times become unstable. Applies at the next game start.",
+        "ru": "Передаёт Android время работы кадра через ADPF на поддерживаемых устройствах. Выключите при перегреве или нестабильном времени кадров. Применяется при следующем запуске игры.",
+        "de": "Meldet die Bildarbeitszeit an Android auf unterstützten Geräten. Bei Überhitzung oder unruhigen Bildzeiten ausschalten. Gilt ab dem nächsten Spielstart.",
+        "pl": "Przekazuje Androidowi czas pracy klatki na obsługiwanych urządzeniach. Wyłącz przy przegrzewaniu lub niestabilnym czasie klatek. Działa od następnego uruchomienia gry."
+      }
+    },
+    {
+      "key": "gles_submit_thread",
+      "type": "choice",
+      "default": "auto",
+      "title": {
+        "en": "OpenGL ES render thread",
+        "ru": "Поток отрисовки OpenGL ES",
+        "de": "OpenGL-ES-Renderthread",
+        "pl": "Wątek renderowania OpenGL ES",
+        "fr": "Fil de rendu OpenGL ES",
+        "it": "Thread di rendering OpenGL ES",
+        "es": "Hilo de renderizado OpenGL ES",
+        "cs": "Vlákno vykreslování OpenGL ES"
+      },
+      "hint": {
+        "en": "Auto: on for Adreno GPUs, off for Mali and others. Applies at the next game start.",
+        "ru": "Авто: включено для GPU Adreno, выключено для Mali и остальных. Применяется при следующем запуске игры.",
+        "de": "Automatisch: für Adreno-GPUs ein, für Mali und andere aus. Gilt ab dem nächsten Spielstart.",
+        "pl": "Auto: włączony dla GPU Adreno, wyłączony dla Mali i innych. Działa od następnego uruchomienia gry.",
+        "fr": "Auto : activé pour les GPU Adreno, désactivé pour Mali et les autres. S’applique au prochain démarrage du jeu.",
+        "it": "Auto: attivo per le GPU Adreno, disattivo per Mali e le altre. Si applica al prossimo avvio del gioco.",
+        "es": "Auto: activado para las GPU Adreno, desactivado para Mali y otras. Se aplica en el siguiente inicio del juego.",
+        "cs": "Automaticky: zapnuto pro GPU Adreno, vypnuto pro Mali a ostatní. Platí od příštího spuštění hry."
+      },
+      "choices": [
+        {
+          "value": "auto",
+          "title": {
+            "en": "Auto (Adreno only)",
+            "ru": "Авто (только Adreno)",
+            "de": "Automatisch (nur Adreno)",
+            "pl": "Auto (tylko Adreno)",
+            "fr": "Auto (Adreno uniquement)",
+            "it": "Auto (solo Adreno)",
+            "es": "Auto (solo Adreno)",
+            "cs": "Automaticky (pouze Adreno)"
+          }
+        },
+        {
+          "value": "1",
+          "title": {
+            "en": "On",
+            "ru": "Вкл.",
+            "de": "Ein",
+            "pl": "Wł.",
+            "fr": "Activé",
+            "it": "Attivo",
+            "es": "Activado",
+            "cs": "Zapnuto"
+          }
+        },
+        {
+          "value": "0",
+          "title": {
+            "en": "Off",
+            "ru": "Выкл.",
+            "de": "Aus",
+            "pl": "Wył.",
+            "fr": "Désactivé",
+            "it": "Disattivo",
+            "es": "Desactivado",
+            "cs": "Vypnuto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "large_address_aware",
+      "type": "bool",
+      "default": "0",
+      "defaultMinRamGiB": 5,
+      "arm64Only": true,
+      "title": {
+        "en": "4 GB address space",
+        "ru": "Адресное пространство 4 ГБ"
+      },
+      "hint": {
+        "en": "Allows the 32-bit game to use addresses above 2 GB. Enabled by default with at least 5 GB RAM. Does not reserve 4 GB of physical RAM or fix memory leaks. Restart the game after changing this option.",
+        "ru": "Разрешает 32-битной игре использовать адреса выше 2 ГБ. По умолчанию включено при наличии хотя бы 5 ГБ ОЗУ. Не занимает сразу 4 ГБ ОЗУ и не устраняет утечки памяти. После изменения перезапустите игру."
+      }
+    }
+  ],
+  "cleanup": {
+    "categories": []
+  },
+  "hints": {}
+}
